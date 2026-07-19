@@ -1,0 +1,22 @@
+[
+    { "id": "t1-nova", "name": "Nova Standard" },
+    { "id": "t2-aurora", "name": "Aurora Clean" },
+    { "id": "t3-apex", "name": "Apex Executive" },
+    { "id": "t4-quantum", "name": "Quantum Tech" },
+    { "id": "t5-lumina", "name": "Lumina Minimal" },
+    { "id": "t6-vortex", "name": "Vortex Creative" },
+    { "id": "t7-horizon", "name": "Horizon Modern" },
+    { "id": "t8-zenith", "name": "Zenith Professional" },
+    { "id": "t9-echo", "name": "Echo Elegant" },
+    { "id": "t10-pulse", "name": "Pulse Bold" },
+    { "id": "t11-nexus", "name": "Nexus Corporate" },
+    { "id": "t12-aero", "name": "Aero Light" },
+    { "id": "t13-onyx", "name": "Onyx Dark" },
+    { "id": "t14-prism", "name": "Prism Colorful" },
+    { "id": "t15-tide", "name": "Tide Blue" },
+    { "id": "t16-sage", "name": "Sage Green" },
+    { "id": "t17-crimson", "name": "Crimson Edge" },
+    { "id": "t18-slate", "name": "Slate Grey" },
+    { "id": "t19-metro", "name": "Metro Grid" },
+    { "id": "t20-orbit", "name": "Orbit Spherical" }
+]

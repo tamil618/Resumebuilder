@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Login - Resume Builder</title>
+
+<link rel="stylesheet" href="css/login.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="left">
+
+<h1>Welcome Back 👋</h1>
+
+<p>
+
+Login to continue building your professional resume.
+
+</p>
+
+</div>
+
+<div class="right">
+
+<!-- Login Form -->
+<form class="login-box form-active" id="login-form" onsubmit="handleLogin(event)">
+    <h2>Login</h2>
+    
+    <div id="login-main-error" class="main-error-text"></div>
+
+    <div class="input-group">
+        <input type="text" id="login-identifier" class="modern-input" placeholder=" " required>
+        <label for="login-identifier">Email</label>
+        <span class="error-text" id="login-identifier-error"></span>
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="login-password" class="modern-input" placeholder=" " required>
+        <label for="login-password">Password</label>
+        <span class="password-toggle" onclick="togglePasswordVisibility('login-password', this)">👁️</span>
+        <span class="error-text" id="login-password-error"></span>
+    </div>
+
+    <div class="options">
+        <label class="remember-label"><input type="checkbox" id="remember-me"> Remember Me</label>
+        <a href="#" class="forgot-password" onclick="switchForm('forgot-password-form')">Forgot Password?</a>
+    </div>
+
+    <button type="submit" id="login-btn" class="modern-btn" disabled>
+        <span class="btn-text">Login</span>
+        <span class="btn-loader" style="display:none;"></span>
+    </button>
+
+    <p class="switch-form-text">
+        Don't have an account? <a href="#" onclick="switchForm('signup-form')">Sign Up</a>
+    </p>
+</form>
+
+<!-- Signup Form -->
+<form class="login-box" id="signup-form" onsubmit="handleSignup(event)" style="display: none;">
+    <h2>Sign Up</h2>
+    
+    <div id="signup-main-error" class="main-error-text"></div>
+
+    <div class="input-group">
+        <input type="text" id="signup-username" class="modern-input" placeholder=" " required>
+        <label for="signup-username">Username</label>
+        <span class="error-text" id="signup-username-error"></span>
+    </div>
+
+    <div class="input-group">
+        <input type="email" id="signup-email" class="modern-input" placeholder=" " required>
+        <label for="signup-email">Email</label>
+        <span class="error-text" id="signup-email-error"></span>
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="signup-password" class="modern-input" placeholder=" " required>
+        <label for="signup-password">Password</label>
+        <span class="password-toggle" onclick="togglePasswordVisibility('signup-password', this)">👁️</span>
+        <span class="error-text" id="signup-password-error"></span>
+    </div>
+    
+    <div class="input-group">
+        <input type="password" id="signup-confirm-password" class="modern-input" placeholder=" " required>
+        <label for="signup-confirm-password">Confirm Password</label>
+        <span class="password-toggle" onclick="togglePasswordVisibility('signup-confirm-password', this)">👁️</span>
+        <span class="error-text" id="signup-confirm-password-error"></span>
+    </div>
+
+    <button type="submit" id="signup-btn" class="modern-btn" disabled>
+        <span class="btn-text">Create Account</span>
+        <span class="btn-loader" style="display:none;"></span>
+    </button>
+
+    <p class="switch-form-text">
+        Already have an account? <a href="#" onclick="switchForm('login-form')">Login</a>
+    </p>
+</form>
+
+<!-- Forgot Password Form -->
+<form class="login-box" id="forgot-password-form" onsubmit="handleForgotPassword(event)" style="display: none;">
+    <h2>Reset Password</h2>
+    
+    <div id="forgot-main-error" class="main-error-text"></div>
+
+    <p style="margin-bottom: 20px; color: #666; font-size: 14px; text-align: left;">Enter your registered email address to receive a password reset link.</p>
+
+    <div class="input-group">
+        <input type="email" id="forgot-email" class="modern-input" placeholder=" " required>
+        <label for="forgot-email">Email</label>
+        <span class="error-text" id="forgot-email-error"></span>
+    </div>
+
+    <button type="submit" id="forgot-btn" class="modern-btn" disabled>
+        <span class="btn-text">Send Reset Link</span>
+        <span class="btn-loader" style="display:none;"></span>
+    </button>
+
+    <p class="switch-form-text"><a href="#" onclick="switchForm('login-form')">Back to Login</a></p>
+</form>
+
+<!-- Reset Password Form -->
+<form class="login-box" id="reset-password-form" onsubmit="handleResetPassword(event)" style="display: none;">
+    <h2>New Password</h2>
+    
+    <div id="reset-main-error" class="main-error-text"></div>
+
+    <div class="input-group">
+        <input type="password" id="reset-password" class="modern-input" placeholder=" " required>
+        <label for="reset-password">New Password</label>
+        <span class="password-toggle" onclick="togglePasswordVisibility('reset-password', this)">👁️</span>
+        <span class="error-text" id="reset-password-error"></span>
+    </div>
+
+    <div class="input-group">
+        <input type="password" id="reset-password-confirm" class="modern-input" placeholder=" " required>
+        <label for="reset-password-confirm">Confirm Password</label>
+        <span class="password-toggle" onclick="togglePasswordVisibility('reset-password-confirm', this)">👁️</span>
+        <span class="error-text" id="reset-password-confirm-error"></span>
+    </div>
+
+    <button type="submit" id="reset-btn" class="modern-btn" disabled>
+        <span class="btn-text">Change Password</span>
+        <span class="btn-loader" style="display:none;"></span>
+    </button>
+
+    <p class="switch-form-text"><a href="#" onclick="switchForm('login-form')">Back to Login</a></p>
+</form>
+
+</div>
+
+</div>
+
+<script src="js/login.js"></script>
+
+</body>
+
+</html>

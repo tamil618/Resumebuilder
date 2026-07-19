@@ -1,0 +1,282 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+background:linear-gradient(135deg,#0f172a,#1e293b,#2563eb);
+
+}
+
+.container{
+
+width:1000px;
+
+height:600px;
+
+display:flex;
+
+border-radius:25px;
+
+overflow:hidden;
+
+box-shadow:0 20px 60px rgba(0,0,0,.4);
+
+}
+
+.left{
+
+flex:1;
+
+background:linear-gradient(45deg,#2563eb,#06b6d4);
+
+color:white;
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+padding:60px;
+
+}
+
+.left h1{
+
+font-size:50px;
+
+margin-bottom:20px;
+
+}
+
+.left p{
+
+font-size:20px;
+
+line-height:35px;
+
+}
+
+.right{
+
+flex:1;
+
+background:white;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+/* Modern Auth Styles */
+
+.login-box{
+width: 400px;
+max-width: 90%;
+background: white;
+padding: 40px;
+border-radius: 15px;
+box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+/* display: none by default, overridden by JS or inline style */
+animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.login-box.form-active {
+    display: block;
+}
+
+.login-box h2{
+font-size: 32px;
+margin-bottom: 25px;
+color: #1e293b;
+text-align: center;
+}
+
+.main-error-text {
+    color: #ef4444;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 15px;
+    min-height: 20px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 8px; /* space for error text */
+}
+
+.modern-input {
+    width: 100%;
+    padding: 16px 15px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    transition: all 0.3s ease;
+    background: transparent;
+    color: #1e293b;
+}
+
+.modern-input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.1);
+}
+
+.modern-input.valid {
+    border-color: #10b981;
+}
+
+.modern-input.valid:focus {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+.modern-input.invalid {
+    border-color: #ef4444;
+}
+
+.modern-input.invalid:focus {
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+.input-group label {
+    position: absolute;
+    left: 15px;
+    top: 16px;
+    color: #64748b;
+    font-size: 15px;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    background: white;
+    padding: 0 4px;
+}
+
+.modern-input:focus ~ label,
+.modern-input:not(:placeholder-shown) ~ label {
+    top: -9px;
+    left: 10px;
+    font-size: 13px;
+    color: #2563eb;
+}
+
+.modern-input.valid ~ label { color: #10b981; }
+.modern-input.invalid ~ label { color: #ef4444; }
+
+.error-text {
+    display: block;
+    color: #ef4444;
+    font-size: 12px;
+    margin-top: 4px;
+    margin-bottom: 12px;
+    margin-left: 5px;
+    min-height: 18px;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 16px;
+    cursor: pointer;
+    color: #64748b;
+    user-select: none;
+}
+
+.modern-btn {
+    width: 100%;
+    padding: 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.3s, opacity 0.3s, transform 0.1s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 54px;
+}
+
+.modern-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.modern-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.modern-btn:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.btn-loader {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top: 3px solid white;
+    width: 20px;
+    height: 20px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.switch-form-text {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+    color: #475569;
+}
+
+.switch-form-text a, .forgot-password {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.switch-form-text a:hover, .forgot-password:hover {
+    color: #1d4ed8;
+    text-decoration: underline;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    cursor: pointer;
+}

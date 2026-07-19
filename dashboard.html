@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard - ResumeBuilder</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/dashboard.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+
+<h2>ResumeBuilder</h2>
+
+<ul>
+
+<li class="active">🏠 Dashboard</li>
+
+<li onclick="location.href='my_resumes.html'" style="cursor: pointer;">📂 My Resumes</li>
+
+<li onclick="location.href='templates.html'" style="cursor: pointer;">🎨 Templates</li>
+
+<li onclick="location.href='settings.html'" style="cursor: pointer;">⚙ Settings</li>
+
+<li onclick="location.href='index.html'">🚪 Logout</li>
+
+</ul>
+
+</div>
+
+<div class="main">
+
+<h1>Welcome, Tamil Selvan 👋</h1>
+
+<p>Create and manage your professional resumes.</p>
+
+<div class="cards">
+
+<div class="card">
+<h2 id="resumeCount">0</h2>
+<p>Resume Created</p>
+</div>
+
+<div class="card" onclick="location.href='templates.html'" style="cursor: pointer;">
+<h2>55</h2>
+<p>Templates</p>
+</div>
+
+<div class="card">
+<h2 id="favTemplateName" style="font-size: 32px; margin-top: 10px; color: #3b82f6;">None</h2>
+<p>Favorite Template</p>
+</div>
+
+<div class="card">
+<h2>15</h2>
+<p>Professional</p>
+</div>
+
+<div class="card">
+<h2>15</h2>
+<p>Stylish</p>
+</div>
+
+</div>
+
+<div class="actions">
+
+<button onclick="location.href='builder.html'">
+
++ Create New Resume
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+    // Dynamically update Resumes Created count and Favorite Template
+    document.addEventListener("DOMContentLoaded", () => {
+        const savedResumes = JSON.parse(localStorage.getItem('savedResumes') || '[]');
+        
+        // Update count
+        const resumeCountEl = document.getElementById('resumeCount');
+        if (resumeCountEl) {
+            resumeCountEl.innerText = savedResumes.length;
+        }
+        
+        // Calculate Favorite Template
+        const templatesCount = {};
+        let favorite = "Modern";
+        let maxCount = 0;
+        savedResumes.forEach(r => {
+            const t = r.template || "modern";
+            templatesCount[t] = (templatesCount[t] || 0) + 1;
+            if (templatesCount[t] > maxCount) {
+                maxCount = templatesCount[t];
+                favorite = t.charAt(0).toUpperCase() + t.slice(1);
+            }
+        });
+        
+        const favTemplateEl = document.getElementById('favTemplateName');
+        if (favTemplateEl) {
+            favTemplateEl.innerText = savedResumes.length > 0 ? favorite : "None";
+        }
+    });
+</script>
+
+</body>
+</html>

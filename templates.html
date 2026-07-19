@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Templates - ResumeBuilder</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="css/theme.css">
+<link rel="stylesheet" href="css/dashboard.css">
+<link rel="stylesheet" href="css/builder.css"> <!-- for resume templates styles -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+  /* Reset some builder.css styles that interfere with dashboard layout */
+  body {
+    background: #0f172a;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  .templates-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 30px;
+    padding: 30px 0;
+  }
+
+  .template-wrapper {
+    position: relative;
+    width: 220px;
+    height: 310px;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .template-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(56, 189, 248, 0.3);
+    border-color: #38bdf8;
+  }
+
+  /* Scale the preview down to fit inside the wrapper card */
+  .preview-scale {
+    transform-origin: top left !important;
+    transform: scale(0.27) !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    pointer-events: none;
+    margin: 0 !important;
+    box-shadow: none !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .template-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(5px);
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  /* Make sure main section takes full width next to sidebar */
+  .main {
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    padding-bottom: 50px; /* extra space at the bottom */
+  }
+
+  /* Heart Button */
+  .heart-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    cursor: pointer;
+    z-index: 10;
+    transition: all 0.2s;
+  }
+  .heart-btn:hover {
+    background: rgba(15, 23, 42, 0.9);
+    transform: scale(1.1);
+  }
+  .heart-btn.liked {
+    color: #ef4444;
+  }
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <h2>ResumeBuilder</h2>
+  <ul>
+    <li onclick="location.href='dashboard.html'" style="cursor: pointer;">🏠 Dashboard</li>
+    <li onclick="location.href='my_resumes.html'" style="cursor: pointer;">📂 My Resumes</li>
+    <li class="active">🎨 Templates</li>
+    <li onclick="location.href='settings.html'" style="cursor: pointer;">⚙ Settings</li>
+    <li onclick="location.href='index.html'" style="cursor: pointer;">🚪 Logout</li>
+  </ul>
+</div>
+
+<div class="main">
+  <h1>Templates Library</h1>
+  <p style="color: #94a3b8; font-size: 16px;">Choose from our professionally designed resume templates to get started.</p>
+
+  <div class="templates-grid" id="templatesGrid">
+    <!-- Templates injected via JS -->
+  </div>
+</div>
+
+<script>
+  let templates = [];
+  const grid = document.getElementById('templatesGrid');
+
+  const dummyContent = `
+<div class="resume-content-wrapper">
+  <div class="resume-header">
+    <div class="profile-section">
+      <img src="https://via.placeholder.com/120" alt="Profile">
+      <div class="header-text">
+        <h1>John Doe</h1>
+        <h3>Senior Software Engineer</h3>
+      </div>
+    </div>
+  </div>
+  <div class="resume-body">
+    <div class="resume-sidebar">
+      <div class="contact-info">
+        <h3>Contact</h3>
+        <div class="contact-details">
+          <p><i class="fa-solid fa-envelope"></i> john@example.com</p>
+          <p><i class="fa-solid fa-phone"></i> +1 234 567 890</p>
+          <p><i class="fa-brands fa-linkedin"></i> /in/johndoe</p>
+          <p><i class="fa-brands fa-github"></i> /johndoe</p>
+        </div>
+      </div>
+      <div class="skills-info section-block">
+        <h2>Skills</h2>
+        <p>JavaScript, React, Node.js, Python, SQL</p>
+      </div>
+    </div>
+    <div class="resume-main">
+      <div class="experience-info section-block">
+        <h2>Experience</h2>
+        <div>
+          <p><b>Company:</b> Tech Corp</p>
+          <p><b>Role:</b> Senior Engineer</p>
+          <p><b>Duration:</b> 2020 - Present</p>
+          <p>Led development of core features and managed a team of 5 developers.</p>
+        </div>
+      </div>
+      <div class="education-info section-block">
+        <h2>Education</h2>
+        <div>
+          <p><b>Institution:</b> University of Tech</p>
+          <p><b>Degree:</b> BS in Computer Science</p>
+          <p><b>Duration:</b> 2016 - 2020</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+
+  const favorites = JSON.parse(localStorage.getItem('favoriteTemplates') || '[]');
+
+  function toggleFavorite(e, template, btn) {
+    e.stopPropagation();
+    let favs = JSON.parse(localStorage.getItem('favoriteTemplates') || '[]');
+    if(favs.includes(template)) {
+        favs = favs.filter(t => t !== template);
+        btn.classList.remove('liked');
+        btn.querySelector('i').classList.replace('fa-solid', 'fa-regular');
+    } else {
+        favs.push(template);
+        btn.classList.add('liked');
+        btn.querySelector('i').classList.replace('fa-regular', 'fa-solid');
+    }
+    localStorage.setItem('favoriteTemplates', JSON.stringify(favs));
+  }
+
+  // Fetch templates from API
+  grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 50px; color: var(--text-muted, #94a3b8); font-size: 18px;"><i class="fa-solid fa-spinner fa-spin"></i> Loading templates...</div>';
+
+  fetch('api/templates.json')
+    .then(response => response.json())
+    .then(data => {
+        templates = data;
+        renderTemplates();
+    })
+    .catch(error => {
+        console.error('Error fetching templates:', error);
+        grid.innerHTML = '<div style="grid-column: 1 / -1; text-align: center; padding: 50px; color: #ef4444;">Failed to load templates. Please check your connection.</div>';
+    });
+
+  function renderTemplates() {
+    grid.innerHTML = '';
+    
+    templates.forEach(t => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'template-wrapper';
+      wrapper.onclick = function() {
+          localStorage.setItem('selectedTemplate', t.id);
+          location.href = 'builder.html?new=true';
+      };
+      
+      const isLiked = favorites.includes(t.id);
+      
+      wrapper.innerHTML = `
+        <button class="heart-btn ${isLiked ? 'liked' : ''}" onclick="toggleFavorite(event, '${t.id}', this)">
+          <i class="${isLiked ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+        </button>
+        <div class="preview preview-scale ${t.id}">
+          ${dummyContent}
+        </div>
+        <div class="template-label">${t.name}</div>
+      `;
+      grid.appendChild(wrapper);
+    });
+
+    // Auto-generate dynamic styles mapped directly to the categories
+    const styleEl = document.createElement('style');
+    let dynamicCSS = '';
+    
+    templates.forEach((t, index) => {
+        let i = index + 1; // 1 to 15
+        let headerBg = '#ffffff';
+        let headerColor = '#333333';
+        let sidebarBg = '#ffffff';
+        let font = 'sans-serif';
+        let layoutCSS = '';
+        
+        switch(i) {
+            case 1: headerBg = '#f1f5f9'; headerColor = '#334155'; sidebarBg = '#f8fafc'; font = 'Inter, sans-serif'; break; // Nova
+            case 2: headerBg = '#ffffff'; sidebarBg = '#ffffff'; layoutCSS = `.${t.id} .resume-body { flex-direction: column !important; } .${t.id} .resume-sidebar { border: none !important; border-bottom: 2px solid #e2e8f0 !important; }`; font = 'Outfit, sans-serif'; break; // Aurora
+            case 3: headerBg = '#1e293b'; headerColor = '#f8fafc'; sidebarBg = '#e2e8f0'; font = 'Playfair Display, serif'; break; // Apex
+            case 4: headerBg = '#0f172a'; headerColor = '#38bdf8'; sidebarBg = '#1e293b'; layoutCSS = `.${t.id} .resume-sidebar { color: #fff; }`; font = 'Roboto Mono, monospace'; break; // Quantum
+            case 5: headerBg = 'transparent'; sidebarBg = '#f8fafc'; font = 'Inter, sans-serif'; break; // Lumina
+            case 6: headerBg = '#f97316'; headerColor = '#fff'; layoutCSS = `.${t.id} .resume-body { flex-direction: row-reverse !important; }`; font = 'Outfit, sans-serif'; break; // Vortex
+            case 7: headerBg = '#2563eb'; headerColor = '#fff'; font = 'Inter, sans-serif'; break; // Horizon
+            case 8: headerBg = '#1e3a8a'; headerColor = '#fff'; sidebarBg = '#f1f5f9'; font = 'Times New Roman, serif'; break; // Zenith
+            case 9: headerBg = '#fce7f3'; headerColor = '#be185d'; sidebarBg = '#fdf2f8'; font = 'Playfair Display, serif'; break; // Echo
+            case 10: headerBg = '#dc2626'; headerColor = '#fff'; sidebarBg = '#fef2f2'; font = 'Inter, sans-serif'; break; // Pulse
+            case 11: headerBg = '#334155'; headerColor = '#fff'; sidebarBg = '#f1f5f9'; font = 'Inter, sans-serif'; break; // Nexus
+            case 12: headerBg = '#e0f2fe'; headerColor = '#0369a1'; sidebarBg = '#f0f9ff'; font = 'Inter, sans-serif'; break; // Aero
+            case 13: headerBg = '#000000'; headerColor = '#fff'; sidebarBg = '#171717'; layoutCSS = `.${t.id} { color: #d4d4d4; background: #000; } .${t.id} .resume-sidebar { color: #d4d4d4 !important; }`; font = 'Inter, sans-serif'; break; // Onyx
+            case 14: headerBg = 'linear-gradient(90deg, #ec4899, #8b5cf6)'; headerColor = '#fff'; sidebarBg = '#f5f3ff'; font = 'Outfit, sans-serif'; break; // Prism
+            case 15: headerBg = '#0284c7'; headerColor = '#fff'; sidebarBg = '#f0f9ff'; font = 'Inter, sans-serif'; break; // Tide
+            case 16: headerBg = '#166534'; headerColor = '#fff'; sidebarBg = '#f0fdf4'; font = 'Inter, sans-serif'; break; // Sage
+            case 17: headerBg = '#991b1b'; headerColor = '#fff'; sidebarBg = '#fef2f2'; font = 'Playfair Display, serif'; break; // Crimson
+            case 18: headerBg = '#475569'; headerColor = '#f8fafc'; sidebarBg = '#f1f5f9'; font = 'Inter, sans-serif'; break; // Slate
+            case 19: headerBg = '#fff'; sidebarBg = '#fafafa'; layoutCSS = `.${t.id} .resume-header { border-bottom: 4px solid #000; } .${t.id} .resume-sidebar { border-right: 4px solid #000 !important; }`; font = 'Roboto Mono, monospace'; break; // Metro
+            case 20: headerBg = '#6366f1'; headerColor = '#fff'; sidebarBg = '#eef2ff'; layoutCSS = `.${t.id} .resume-header { border-radius: 20px; margin: 10px; width: calc(100% - 20px); }`; font = 'Outfit, sans-serif'; break; // Orbit
+        }
+
+        dynamicCSS += `
+          .${t.id} .resume-header { background-color: ${headerBg} !important; color: ${headerColor} !important; }
+          .${t.id} .resume-sidebar { background-color: ${sidebarBg} !important; }
+          .${t.id} .resume-content-wrapper { font-family: ${font} !important; }
+          ${layoutCSS}
+        `;
+    });
+    
+    styleEl.innerHTML = dynamicCSS;
+    document.head.appendChild(styleEl);
+  }
+</script>
+
+</body>
+</html>
